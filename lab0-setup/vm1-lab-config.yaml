@@ -1,0 +1,17 @@
+# Reconstructed from the active Ubuntu network state for /etc/netplan/lab-config.yaml.
+network:
+  version: 2
+  ethernets:
+    enp0s1:
+      dhcp4: true
+    enp0s2:
+      dhcp4: false
+      dhcp6: false
+      accept-ra: false
+      addresses:
+        - 192.168.56.10/24
+        - 192.168.56.20/24
+        - 192.168.56.30/24
+        - 2001:db8:56::10/64
+        - 2001:db8:56::20/64
+        - 2001:db8:56::30/64

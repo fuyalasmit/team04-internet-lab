@@ -1,0 +1,9 @@
+# Team 04 lab aliases for the laptop's /etc/hosts before Lab 1 DNS is available.
+192.168.56.10 ns1.team04.bct.lab
+192.168.56.20 www.team04.bct.lab web.team04.bct.lab intranet.team04.bct.lab
+192.168.56.30 mail.team04.bct.lab
+192.168.56.11 ns2.team04.bct.lab mail.team04b.bct.lab
+2001:db8:56::10 ns1.team04.bct.lab
+2001:db8:56::20 www.team04.bct.lab web.team04.bct.lab intranet.team04.bct.lab
+2001:db8:56::30 mail.team04.bct.lab
+2001:db8:56::11 ns2.team04.bct.lab mail.team04b.bct.lab

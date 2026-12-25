@@ -1,0 +1,16 @@
+VM2 uses NetworkManager. These are the observed settings for the two profiles.
+
+Wired connection 1 (eth0, UTM Shared)
+    ipv4.method         auto
+    ipv6.method         auto
+
+lab-network (eth1, UTM Host Only)
+    ipv4.method         manual
+    ipv4.addresses      192.168.56.11/24
+    ipv4.never-default  yes
+    ipv6.method         manual
+    ipv6.addresses      2001:db8:56::11/64
+    ipv6.never-default  yes
+
+The lab profile supplies no gateway or DNS servers. The shared interface
+supplies Internet connectivity and DNS during Lab 0.
