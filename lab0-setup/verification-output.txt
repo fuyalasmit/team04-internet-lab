@@ -1,30 +1,148 @@
-### Laptop -> VMs (SSH)
-ssh OK: ns1.team04.bct.lab
-ssh OK: ns2.team04.bct.lab
-### VM1
+### 01-ubuntu-network
+$ ssh -o BatchMode=yes -o ConnectTimeout=5 -o HostName=192.168.56.10 ubuntu
+
+$ hostnamectl --static; date
 ns1.team04.bct.lab
-Fri Dec 25 07:07:53 AM UTC 2026
-lo               UNKNOWN        127.0.0.1/8 ::1/128 
-enp0s8           UP             10.0.2.15/24 metric 100 fd17:625c:f037:2:a00:27ff:fe14:7b1b/64 fe80::a00:27ff:fe14:7b1b/64 
-enp0s9           UP             192.168.56.10/24 192.168.56.20/24 192.168.56.30/24 2001:db8:56::30/64 2001:db8:56::20/64 2001:db8:56::10/64 fe80::a00:27ff:fe07:e736/64 
-docker0          DOWN           172.17.0.1/16 
-2 packets transmitted, 2 received, 0% packet loss, time 1002ms
-rtt min/avg/max/mdev = 264.621/305.380/346.140/40.759 ms
--- VM1->VM2
-2 packets transmitted, 2 received, 0% packet loss, time 1009ms
-rtt min/avg/max/mdev = 0.510/0.551/0.593/0.041 ms
-2 packets transmitted, 2 received, 0% packet loss, time 1020ms
-rtt min/avg/max/mdev = 0.607/0.737/0.868/0.130 ms
-Hello from Docker!
-Docker Compose version v5.8.1
-Status: active
-3a720e051ba04880865dcd63d30e0703
-### VM2
+Fri Dec 25 10:44:03 UTC 2026
+
+$ ip -br a
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+enp0s1           UP             192.168.64.6/24 metric 100 fd95:acb9:cbcc:9a5a:8cad:f0ff:feac:5b01/64 fe80::8cad:f0ff:feac:5b01/64
+enp0s2           UP             192.168.56.10/24 192.168.56.20/24 192.168.56.30/24 2001:db8:56::30/64 2001:db8:56::20/64 2001:db8:56::10/64 fe80::6845:d0ff:fe38:985/64
+docker0          DOWN           172.17.0.1/16 fe80::34cd:b9ff:fe72:6b8/64
+
+$ ip -4 route show default
+default via 192.168.64.1 dev enp0s1 proto dhcp src 192.168.64.6 metric 100
+
+### 02-kali-network
+$ ssh -o BatchMode=yes -o ConnectTimeout=5 -o HostName=192.168.56.11 -o HostKeyAlias=192.168.64.4 kali
+
+$ hostnamectl --static; date
 ns2.team04.bct.lab
-2 packets transmitted, 2 received, 0% packet loss, time 1020ms
-rtt min/avg/max/mdev = 0.197/0.390/0.584/0.193 ms
-Status: active
-130591eb5cd94215bbff872add5ea016
-256 SHA256:BBjtjKZMEKbmBEkdRHLyvquhFQJamtDC4piH4inRYRQ root@ns2.team04.bct.lab (ED25519)
-### VM1 host key
-256 SHA256:sClJC7XOD8tcFqPFXEXygBn6wn//uu7EwiJUQ33OPXA root@vm1-ns1 (ED25519)
+Fri Dec 25 16:29:03 +0545 2026
+
+$ ip -br a
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+eth0             UP             192.168.64.4/24 fd95:acb9:cbcc:9a5a:61fa:b908:ec82:c763/64 fd95:acb9:cbcc:9a5a:e826:adff:fec4:c2a6/64 fe80::e826:adff:fec4:c2a6/64
+eth1             UP             192.168.56.11/24 2001:db8:56::11/64 fe80::ab42:157a:83fb:fca4/64
+docker0          DOWN           172.17.0.1/16
+
+$ ip -4 route show default
+default via 192.168.64.1 dev eth0 proto dhcp src 192.168.64.4 metric 101
+
+### 03-ubuntu-internet
+$ ssh -o BatchMode=yes -o ConnectTimeout=5 -o HostName=192.168.56.10 ubuntu
+
+$ hostnamectl --static; date
+ns1.team04.bct.lab
+Fri Dec 25 10:44:03 UTC 2026
+
+$ ping -c2 -W 3 ubuntu.com
+PING ubuntu.com (185.125.190.29) 56(84) bytes of data.
+64 bytes from website-content-cache-3.ps5.canonical.com (185.125.190.29): icmp_seq=1 ttl=47 time=195 ms
+64 bytes from website-content-cache-3.ps5.canonical.com (185.125.190.29): icmp_seq=2 ttl=47 time=196 ms
+
+--- ubuntu.com ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1002ms
+rtt min/avg/max/mdev = 195.396/195.597/195.799/0.201 ms
+
+### 04-kali-internet
+$ ssh -o BatchMode=yes -o ConnectTimeout=5 -o HostName=192.168.56.11 -o HostKeyAlias=192.168.64.4 kali
+
+$ hostnamectl --static; date
+ns2.team04.bct.lab
+Fri Dec 25 16:29:05 +0545 2026
+
+$ ping -c2 -W 3 ubuntu.com
+PING ubuntu.com (185.125.190.29) 56(84) bytes of data.
+64 bytes from website-content-cache-3.ps5.canonical.com (185.125.190.29): icmp_seq=1 ttl=47 time=196 ms
+64 bytes from website-content-cache-3.ps5.canonical.com (185.125.190.29): icmp_seq=2 ttl=47 time=195 ms
+
+--- ubuntu.com ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1002ms
+rtt min/avg/max/mdev = 195.342/195.567/195.793/0.225 ms
+
+### 05-ubuntu-to-kali
+$ ssh -o BatchMode=yes -o ConnectTimeout=5 -o HostName=192.168.56.10 ubuntu
+
+$ hostnamectl --static; date
+ns1.team04.bct.lab
+Fri Dec 25 10:44:06 UTC 2026
+
+$ ping -c2 -W 3 192.168.56.11
+PING 192.168.56.11 (192.168.56.11) 56(84) bytes of data.
+64 bytes from 192.168.56.11: icmp_seq=1 ttl=64 time=0.522 ms
+64 bytes from 192.168.56.11: icmp_seq=2 ttl=64 time=0.657 ms
+
+--- 192.168.56.11 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1043ms
+rtt min/avg/max/mdev = 0.522/0.589/0.657/0.067 ms
+
+$ ping -6 -c2 -W 3 2001:db8:56::11
+PING 2001:db8:56::11 (2001:db8:56::11) 56 data bytes
+64 bytes from 2001:db8:56::11: icmp_seq=1 ttl=64 time=1.59 ms
+64 bytes from 2001:db8:56::11: icmp_seq=2 ttl=64 time=1.32 ms
+
+--- 2001:db8:56::11 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1007ms
+rtt min/avg/max/mdev = 1.323/1.455/1.588/0.132 ms
+
+### 06-kali-to-ubuntu
+$ ssh -o BatchMode=yes -o ConnectTimeout=5 -o HostName=192.168.56.11 -o HostKeyAlias=192.168.64.4 kali
+
+$ hostnamectl --static; date
+ns2.team04.bct.lab
+Fri Dec 25 16:29:08 +0545 2026
+
+$ ping -c2 -W 3 192.168.56.10
+PING 192.168.56.10 (192.168.56.10) 56(84) bytes of data.
+64 bytes from 192.168.56.10: icmp_seq=1 ttl=64 time=0.423 ms
+64 bytes from 192.168.56.10: icmp_seq=2 ttl=64 time=0.832 ms
+
+--- 192.168.56.10 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1012ms
+rtt min/avg/max/mdev = 0.423/0.627/0.832/0.204 ms
+
+$ ping -6 -c2 -W 3 2001:db8:56::10
+PING 2001:db8:56::10 (2001:db8:56::10) 56 data bytes
+64 bytes from 2001:db8:56::10: icmp_seq=1 ttl=64 time=3.76 ms
+64 bytes from 2001:db8:56::10: icmp_seq=2 ttl=64 time=1.17 ms
+
+--- 2001:db8:56::10 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1002ms
+rtt min/avg/max/mdev = 1.174/2.467/3.761/1.293 ms
+
+### 07-ubuntu-docker
+$ ssh -o BatchMode=yes -o ConnectTimeout=5 -o HostName=192.168.56.10 ubuntu
+
+$ hostnamectl --static; date
+ns1.team04.bct.lab
+Fri Dec 25 10:44:10 UTC 2026
+
+$ docker compose version
+Docker Compose version v5.8.1
+
+$ docker run --pull=never --rm hello-world | head -4
+
+Hello from Docker!
+This message shows that your installation appears to be working correctly.
+
+
+### 08-ubuntu-firewall
+$ ssh -o BatchMode=yes -o ConnectTimeout=5 -o HostName=192.168.56.10 ubuntu
+
+$ hostnamectl --static; date
+ns1.team04.bct.lab
+Fri Dec 25 10:44:11 UTC 2026
+
+$ sudo -n ufw status
+sudo: interactive authentication is required
+
+$ systemctl is-active ufw
+active
+
+$ systemctl is-enabled ufw
+enabled
+
+$ sed -n '/^ENABLED=/p' /etc/ufw/ufw.conf
+ENABLED=yes
