@@ -6,8 +6,9 @@ Group repository for the Internet and Intranet Laboratory. Each lab keeps its co
 
 | Name | Roll number |
 |---|---|
-| Asmit Phuyal | 079BCT024 |
 | Aadesh Manandhar | 079BCT001 |
+| Asmit Phuyal | 079BCT024 |
+| Divas Poudel | 079BCT038 |
 
 ## Lab environment
 
@@ -25,7 +26,7 @@ Group repository for the Internet and Intranet Laboratory. Each lab keeps its co
 
 | Folder | Lab |
 |---|---|
-| `lab0-setup/` | Lab 0: environment setup (Netplan files, report) |
+| `lab0-setup/` | Lab 0: environment setup |
 | `lab1-dns/` | Lab 1: DNS server (BIND9) |
 | `lab2-web/` | Lab 2: web stack and project website |
 | `lab3-docker/` | Lab 3: AJAX, REST API and Docker hosting |
