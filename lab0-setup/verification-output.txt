@@ -1,0 +1,30 @@
+### Laptop -> VMs (SSH)
+ssh OK: ns1.team04.bct.lab
+ssh OK: ns2.team04.bct.lab
+### VM1
+ns1.team04.bct.lab
+Fri Dec 25 07:07:53 AM UTC 2026
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp0s8           UP             10.0.2.15/24 metric 100 fd17:625c:f037:2:a00:27ff:fe14:7b1b/64 fe80::a00:27ff:fe14:7b1b/64 
+enp0s9           UP             192.168.56.10/24 192.168.56.20/24 192.168.56.30/24 2001:db8:56::30/64 2001:db8:56::20/64 2001:db8:56::10/64 fe80::a00:27ff:fe07:e736/64 
+docker0          DOWN           172.17.0.1/16 
+2 packets transmitted, 2 received, 0% packet loss, time 1002ms
+rtt min/avg/max/mdev = 264.621/305.380/346.140/40.759 ms
+-- VM1->VM2
+2 packets transmitted, 2 received, 0% packet loss, time 1009ms
+rtt min/avg/max/mdev = 0.510/0.551/0.593/0.041 ms
+2 packets transmitted, 2 received, 0% packet loss, time 1020ms
+rtt min/avg/max/mdev = 0.607/0.737/0.868/0.130 ms
+Hello from Docker!
+Docker Compose version v5.8.1
+Status: active
+3a720e051ba04880865dcd63d30e0703
+### VM2
+ns2.team04.bct.lab
+2 packets transmitted, 2 received, 0% packet loss, time 1020ms
+rtt min/avg/max/mdev = 0.197/0.390/0.584/0.193 ms
+Status: active
+130591eb5cd94215bbff872add5ea016
+256 SHA256:BBjtjKZMEKbmBEkdRHLyvquhFQJamtDC4piH4inRYRQ root@ns2.team04.bct.lab (ED25519)
+### VM1 host key
+256 SHA256:sClJC7XOD8tcFqPFXEXygBn6wn//uu7EwiJUQ33OPXA root@vm1-ns1 (ED25519)

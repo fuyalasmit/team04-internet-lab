@@ -1,0 +1,14 @@
+# /etc/netplan/01-lab.yaml  (VM2) - host-only lab network
+network:
+  version: 2
+  ethernets:
+    enp0s9:                   # host-only (Adapter 2); NAT stays in 00-installer-config.yaml
+      dhcp4: false            # drop the vmnet DHCP lease
+      dhcp6: false
+      accept-ra: false        # drop the vmnet SLAAC prefix; use only the lab IPv6 plan
+      addresses:
+        - 192.168.56.11/24    # ns2
+        - 2001:db8:56::11/64  # ns2 (IPv6)
+      nameservers:
+        addresses: [192.168.56.10, 2001:db8:56::10]
+        search: [team04.bct.lab]
